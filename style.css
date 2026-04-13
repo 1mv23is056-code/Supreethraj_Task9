@@ -1,0 +1,145 @@
+/* Global reset to ensure consistency across browsers.
+  Box-sizing ensures padding doesn't add to the total width of elements.
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Restricting the body to exactly the size of the viewport to prevent scrolling */
+body {
+    width: 100vw;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden; 
+}
+
+/*NAVBAR STYLING*/
+
+.navbar {
+    width: 100vw;
+    height: 10vh; 
+    background-color: #ffffff;
+    border-bottom: 2px solid #eeeeee;
+    font-size: 0; 
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Instead of flexbox, we use inline-block to place these divs side-by-side.
+  vertical-align: middle keeps them aligned with each other.
+*/
+.logo, .nav-links, .user-profile {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 10vh; 
+}
+
+.logo {
+    width: 20vw; /* 20% of screen width */
+    font-size: 2vw; /* Resetting font size using viewport units */
+    font-weight: bold;
+    text-align: left;
+    padding-left: 3vw;
+    color: #0056b3;
+}
+
+.nav-links {
+    width: 60vw;
+    list-style: none;
+}
+
+/* Inline-block allows the list items to sit horizontally */
+.nav-links li {
+    display: inline-block;
+    margin: 0 2vw;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 1.2vw;
+    color: #333;
+}
+
+.user-profile {
+    width: 20vw;
+    font-size: 1.2vw;
+    text-align: right;
+    padding-right: 3vw;
+}
+
+/*HERO SECTION STYLING*/
+
+.hero-section {
+    width: 100vw;
+    height: 90vh; 
+    background-color: #f8f9fa;
+    font-size: 0;
+}
+/* Splitting the hero section perfectly in half using inline-block */
+.left-content, .right-content {
+    display: inline-block;
+    width: 50vw; 
+    height: 90vh;
+    vertical-align: top;
+    font-size: 1rem; 
+}
+
+/* Styling the text side */
+.left-content {
+    padding: 20vh 5vw 0 8vw; /* Pushing the text down and inward using viewport units */
+}
+
+.left-content h1 {
+    font-size: 3.5vw;
+    color: #222;
+    margin-bottom: 3vh;
+}
+
+.left-content p {
+    font-size: 1.5vw;
+    color: #555;
+    margin-bottom: 5vh;
+    line-height: 1.6;
+}
+
+/* 1. Normal state of the button */
+.cta-button {
+    /* Basic button styling (you might already have this) */
+    background-color: #38bdf8;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+
+    /* THE MAGIC INGREDIENT: Transition */
+    /* This tells the browser to animate the 'transform' property smoothly over 0.3 seconds */
+    /* Always put the transition on the NORMAL state, not the hover state! */
+    transition: transform 0.3s ease; 
+}
+
+/* 2. Hover state of the button */
+.cta-button:hover {
+    /* transform: scale(1.1) -> Increases the size by 10%
+       transform: rotate(-5deg) -> Tilts the button slightly to the left
+       You must combine them into one line for both to work!
+    */
+    transform: scale(1.1) rotate(-5deg); 
+}
+
+/* Styling the image side */
+.right-content {
+    text-align: center;
+    padding-top: 10vh;
+}
+
+.right-content img {
+    width: 35vw;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
